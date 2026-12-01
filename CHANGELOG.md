@@ -14,3 +14,6 @@
 
 ## 1.0.4 – 1 Dec 2026
 - Back to xat's _20 pictures: mixes are only ready-made by xat at that size, so _40 broke them. Size setting still makes them bigger.
+
+## 1.0.5 – 1 Dec 2026
+- Sharper smileys: loads the big xat picture first and falls back to the small one for mixes xat only keeps small.
