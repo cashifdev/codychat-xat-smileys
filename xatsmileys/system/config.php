@@ -45,8 +45,8 @@ echo elementTitle('Xat Smileys', "loadLob('admin/setting_addons.php');");
 	<p class="sub_text text_xsmall tmargin15">Xat Smileys add-on by <a href="https://github.com/cashifdev" target="_blank">M Kashif</a> · see it live at <a href="https://chatnoregister.com" target="_blank">chatnoregister.com</a> · smiley pictures © xat.com</p>
 </div></div></div>
 <script>
-function xsmaUrl(c){ return 'https://gs.xat.com/a_(' + c.toLowerCase().replace(/#/g, '*') + ')_40'; }
-function xsmaImg(c){ return '<img class="xsm" referrerpolicy="no-referrer" style="width:' + $('#xsma_size').val() + 'px;height:' + $('#xsma_size').val() + 'px" onload="var k=this.naturalHeight/48;this.style.width=\'auto\';if(k>1.05){this.style.height=Math.round($(\'#xsma_size\').val()*Math.min(k,3))+\'px\'}" src="' + xsmaUrl(c) + '" alt="(' + c + ')" title="(' + c + ')" onerror="this.outerHTML=this.alt">'; }
+function xsmaUrl(c){ return 'https://gs.xat.com/a_(' + c.toLowerCase().replace(/#/g, '*') + ')_20'; }
+function xsmaImg(c){ return '<img class="xsm" referrerpolicy="no-referrer" style="width:' + $('#xsma_size').val() + 'px;height:' + $('#xsma_size').val() + 'px" onload="var k=this.naturalHeight/24;this.style.width=\'auto\';if(k>1.05){this.style.height=Math.round($(\'#xsma_size\').val()*Math.min(k,3))+\'px\'}" src="' + xsmaUrl(c) + '" alt="(' + c + ')" title="(' + c + ')" onerror="this.outerHTML=this.alt">'; }
 function xsmaPreview(){
 	var h = '';
 	['hehe', 'smile', 'biggrin', 'wink', 'cry', 'mad', 'hehe#xd'].forEach(function(c){ h += '<div>' + xsmaImg(c) + '(' + c + ')</div>'; });
