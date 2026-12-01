@@ -11,7 +11,7 @@ function xsmaSel($k, $v, $opts){
 function xsmaIn($k, $v, $ph = ''){ return '<input id="xsma_' . $k . '" data-k="' . $k . '" class="full_input xsma_f" value="' . xsmTxt($v) . '" placeholder="' . xsmTxt($ph) . '"/>'; }
 function xsmaRow($label, $help, $field){ return '<div class="setting_element"><p class="label">' . $label . '</p>' . ($help ? '<p class="sub_text text_xsmall">' . $help . '</p>' : '') . $field . '</div>'; }
 $onoff = array(1 => 'On', 0 => 'Off');
-$sizes = array(); foreach(array(16, 18, 20, 22, 24, 28, 32, 40, 48) as $s){ $sizes[$s] = $s . ' px'; }
+$sizes = array(); foreach(array(16, 18, 20, 22, 24, 26, 28, 32, 36, 40, 48) as $s){ $sizes[$s] = $s . ' px'; }
 $v = @filemtime(BOOM_PATH . '/addons/xatsmileys/files/xatsmileys.css');
 echo elementTitle('Xat Smileys', "loadLob('admin/setting_addons.php');");
 ?>
@@ -45,8 +45,8 @@ echo elementTitle('Xat Smileys', "loadLob('admin/setting_addons.php');");
 	<p class="sub_text text_xsmall tmargin15">Xat Smileys add-on by <a href="https://github.com/cashifdev" target="_blank">M Kashif</a> · see it live at <a href="https://chatnoregister.com" target="_blank">chatnoregister.com</a> · smiley pictures © xat.com</p>
 </div></div></div>
 <script>
-function xsmaUrl(c){ return 'https://gs.xat.com/a_(' + c.toLowerCase().replace(/#/g, '*') + ')_20'; }
-function xsmaImg(c){ return '<img class="xsm" referrerpolicy="no-referrer" style="width:' + $('#xsma_size').val() + 'px;height:' + $('#xsma_size').val() + 'px" src="' + xsmaUrl(c) + '" alt="(' + c + ')" title="(' + c + ')" onerror="this.outerHTML=this.alt">'; }
+function xsmaUrl(c){ return 'https://gs.xat.com/a_(' + c.toLowerCase().replace(/#/g, '*') + ')_40'; }
+function xsmaImg(c){ return '<img class="xsm" referrerpolicy="no-referrer" style="width:' + $('#xsma_size').val() + 'px;height:' + $('#xsma_size').val() + 'px" onload="var k=this.naturalHeight/48;this.style.width=\'auto\';if(k>1.05){this.style.height=Math.round($(\'#xsma_size\').val()*Math.min(k,3))+\'px\'}" src="' + xsmaUrl(c) + '" alt="(' + c + ')" title="(' + c + ')" onerror="this.outerHTML=this.alt">'; }
 function xsmaPreview(){
 	var h = '';
 	['hehe', 'smile', 'biggrin', 'wink', 'cry', 'mad', 'hehe#xd'].forEach(function(c){ h += '<div>' + xsmaImg(c) + '(' + c + ')</div>'; });
