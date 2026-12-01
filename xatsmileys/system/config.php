@@ -52,7 +52,7 @@ function xsmaPreview(){
 	['hehe', 'smile', 'biggrin', 'wink', 'cry', 'mad', 'hehe#xd'].forEach(function(c){ h += '<div>' + xsmaImg(c) + '(' + c + ')</div>'; });
 	$('#xsma_prev').html(h);
 	var t = $('<div>').text($('#xsma_text').val()).html();
-	$('#xsma_out').html(t.replace(/\(([a-z0-9]{1,24}(?:#[a-z0-9]{1,24}){0,15})\)/gi, function(a, c){ return xsmaImg(c); }));
+	$('#xsma_out').html(t.replace(/\(([a-z0-9]{1,24}(?:[#*][a-z0-9]{1,24}){0,15})\)/gi, function(a, c){ return xsmaImg(c); }));
 }
 function xsmaSave(){
 	var d = { act: 'admin_save', token: typeof utk !== 'undefined' ? utk : '' };
