@@ -15,7 +15,7 @@
 	window.XatSmileys = { cfg: cfg, url: url, scan: scan };
 	if(!SEL){ return; }
 	document.documentElement.style.setProperty('--xsm-size', cfg.size + 'px');
-	function url(code){ return BASE + code.toLowerCase().replace(/#/g, '*') + ')_20'; }
+	function url(code, n){ return BASE + code.toLowerCase().replace(/#/g, '*') + ')_' + (n || 20); }
 	function allowed(code){
 		code = code.toLowerCase();
 		if(bad[code]){ return false; }
@@ -37,9 +37,14 @@
 			img.className = 'xsm'; img.alt = m[0]; img.title = m[0]; img.draggable = false;
 			img.referrerPolicy = 'no-referrer'; img.decoding = 'async'; img.loading = 'lazy';
 			img.setAttribute('data-c', m[1].toLowerCase());
-			img.onerror = function(){ bad[this.getAttribute('data-c')] = 1; if(this.parentNode){ this.parentNode.replaceChild(document.createTextNode(this.alt), this); } };
+			img.onerror = function(){
+				/* sharp _40 first; xat only keeps most mixes at _20, so fall back, then to text */
+				if(this.getAttribute('data-n') === '40'){ this.setAttribute('data-n', '20'); this.src = url(this.getAttribute('data-c'), 20); return; }
+				bad[this.getAttribute('data-c')] = 1; if(this.parentNode){ this.parentNode.replaceChild(document.createTextNode(this.alt), this); }
+			};
 			img.onload = fit;
-			img.src = url(m[1]);
+			img.setAttribute('data-n', '40');
+			img.src = url(m[1], 40);
 			frag.appendChild(img);
 			last = m.index + m[0].length; done++;
 		}
@@ -48,7 +53,7 @@
 		node.parentNode.replaceChild(frag, node);
 		return done;
 	}
-	function fit(){ var k = this.naturalHeight / 24; if(k > 1.05){ this.style.height = Math.round(cfg.size * Math.min(k, 3)) + 'px'; } }
+	function fit(){ var k = this.naturalHeight / (this.getAttribute('data-n') === '40' ? 48 : 24); if(k > 1.05){ this.style.height = Math.round(cfg.size * Math.min(k, 3)) + 'px'; } }
 	function skip(n){ return n.parentNode && n.parentNode.closest('a, code, pre, textarea, input, script, style') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT; }
 	function box(el){
 		if(el.getAttribute('data-xsm') === el.textContent.length + ''){ return; }
