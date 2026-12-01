@@ -32,7 +32,7 @@ echo elementTitle('Xat Smileys', "loadLob('admin/setting_addons.php');");
 	echo xsmaRow('Xat Smileys', '', xsmaSel('on', $c['on'], $onoff));
 	echo xsmaRow('In room messages', '', xsmaSel('room', $c['room'], $onoff));
 	echo xsmaRow('In private chat', '', xsmaSel('priv', $c['priv'], $onoff));
-	echo xsmaRow('Mixes', 'Two or more smileys in one, like (hehe#xd). Up to six parts.', xsmaSel('mix', $c['mix'], $onoff));
+	echo xsmaRow('Mixes', 'Two or more smileys in one, like (hehe#xd), with colours too. Up to 16 parts.', xsmaSel('mix', $c['mix'], $onoff));
 	echo xsmaRow('Size', '', xsmaSel('size', $c['size'], $sizes));
 	echo xsmaRow('Most smileys in one message', 'The rest stay as text. 1 to 50.', xsmaIn('max', $c['max'], '10'));
 	echo xsmaRow('Never turn these into pictures', 'Names, comma separated. Example: hi,ok', xsmaIn('block', $c['block'], ''));
@@ -52,7 +52,7 @@ function xsmaPreview(){
 	['hehe', 'smile', 'biggrin', 'wink', 'cry', 'mad', 'hehe#xd'].forEach(function(c){ h += '<div>' + xsmaImg(c) + '(' + c + ')</div>'; });
 	$('#xsma_prev').html(h);
 	var t = $('<div>').text($('#xsma_text').val()).html();
-	$('#xsma_out').html(t.replace(/\(([a-z0-9]{1,24}(?:#[a-z0-9]{1,24}){0,5})\)/gi, function(a, c){ return xsmaImg(c); }));
+	$('#xsma_out').html(t.replace(/\(([a-z0-9]{1,24}(?:#[a-z0-9]{1,24}){0,15})\)/gi, function(a, c){ return xsmaImg(c); }));
 }
 function xsmaSave(){
 	var d = { act: 'admin_save', token: typeof utk !== 'undefined' ? utk : '' };
