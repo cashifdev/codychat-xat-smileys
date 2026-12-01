@@ -45,7 +45,7 @@ The script watches the chat. When a message contains `(name)` or `(a#b#c)`, it s
 | In room messages | On or off |
 | In private chat | On or off |
 | Mixes | Allow `(a#b)` mixes |
-| Size | 16 to 48 px (default 22) |
+| Size | 16 to 48 px (default 26). Big xat strips keep their shape and show larger |
 | Most smileys in one message | The rest stay as text (default 10) |
 | Never turn these into pictures | Names to leave as text, comma separated |
 
