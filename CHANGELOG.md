@@ -10,4 +10,7 @@
 - Mixes can use * as well as #, like (hehe*xd).
 
 ## 1.0.3 – 1 Dec 2026
-- Sharper pictures on phones, default size 26 px, and wide or big xat strips (like size#w4) keep their real shape instead of being squeezed small.
+- Default size 26 px, and wide or big xat strips (like size#w4) keep their real shape instead of being squeezed small.
+
+## 1.0.4 – 1 Dec 2026
+- Back to xat's _20 pictures: mixes are only ready-made by xat at that size, so _40 broke them. Size setting still makes them bigger.
