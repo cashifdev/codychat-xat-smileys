@@ -5,3 +5,6 @@
 
 ## 1.0.1 – 1 Dec 2026
 - Longer mixes now work (up to 16 parts), including xat colour codes like (slheart#ffccff#shine3#ffccff).
+
+## 1.0.2 – 1 Dec 2026
+- Mixes can use * as well as #, like (hehe*xd).
