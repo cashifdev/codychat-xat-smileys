@@ -8,7 +8,7 @@ function xsmDefaults(){
 		'room' => 1,    /* smileys in room messages */
 		'priv' => 1,    /* smileys in private chat */
 		'mix' => 1,     /* allow mixes like (hehe#xd) */
-		'size' => 22,   /* picture size in px, 16 to 48 */
+		'size' => 26,   /* picture size in px, 16 to 48 */
 		'max' => 10,    /* most smileys turned into pictures in one message */
 		'block' => '',  /* names never turned into pictures, comma separated */
 	);
