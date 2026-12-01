@@ -18,7 +18,7 @@ Bring the classic **xat smileys** to your Codychat. Members type a smiley name i
 
 ## Features
 - **Any xat smiley by name**: `(hehe)`, `(smile)`, `(wink)`, `(cry)`… whatever xat has
-- **Mixes and colours**: up to 16 parts in one, like `(hehe#xd)` or `(slheart#ffccff#shine3#ffccff)`
+- **Mixes and colours**: up to 16 parts in one, like `(hehe#xd)`, `(hehe*xd)` or `(slheart#ffccff#shine3#ffccff)`
 - **Room messages and private chat**, each on or off
 - **Unknown names stay as text**, so `(lol)` that xat doesn't know is left alone
 - **Your server never contacts xat**: pictures load straight from xat in each member's browser, sent with no referrer, so your site address isn't passed on
