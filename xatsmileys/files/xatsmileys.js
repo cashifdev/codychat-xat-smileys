@@ -7,7 +7,7 @@
 	var C = window.XATSMILEYS_CFG || {};
 	var cfg = { room: C.room !== 0, priv: C.priv !== 0, mix: C.mix !== 0, size: C.size || 22, max: C.max || 10, block: C.block || [] };
 	var BASE = 'https://gs.xat.com/a_(', bad = {};
-	var RX = /\(([a-z0-9]{1,24}(?:#[a-z0-9]{1,24}){0,15})\)/gi;
+	var RX = /\(([a-z0-9]{1,24}(?:[#*][a-z0-9]{1,24}){0,15})\)/gi;
 	var sel = [];
 	if(cfg.room){ sel.push('.chat_message .mbubble', '.chat_message .chat_tmessage'); }
 	if(cfg.priv){ sel.push('.target_private', '.hunter_private'); }
@@ -19,7 +19,7 @@
 	function allowed(code){
 		code = code.toLowerCase();
 		if(bad[code]){ return false; }
-		var parts = code.split('#');
+		var parts = code.split(/[#*]/);
 		if(parts.length > 1 && !cfg.mix){ return false; }
 		for(var i = 0; i < parts.length; i++){ if(cfg.block.indexOf(parts[i]) > -1){ return false; } }
 		return true;
