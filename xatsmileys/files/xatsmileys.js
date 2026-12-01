@@ -15,7 +15,7 @@
 	window.XatSmileys = { cfg: cfg, url: url, scan: scan };
 	if(!SEL){ return; }
 	document.documentElement.style.setProperty('--xsm-size', cfg.size + 'px');
-	function url(code){ return BASE + code.toLowerCase().replace(/#/g, '*') + ')_40'; }
+	function url(code){ return BASE + code.toLowerCase().replace(/#/g, '*') + ')_20'; }
 	function allowed(code){
 		code = code.toLowerCase();
 		if(bad[code]){ return false; }
@@ -48,7 +48,7 @@
 		node.parentNode.replaceChild(frag, node);
 		return done;
 	}
-	function fit(){ var k = this.naturalHeight / 48; if(k > 1.05){ this.style.height = Math.round(cfg.size * Math.min(k, 3)) + 'px'; } }
+	function fit(){ var k = this.naturalHeight / 24; if(k > 1.05){ this.style.height = Math.round(cfg.size * Math.min(k, 3)) + 'px'; } }
 	function skip(n){ return n.parentNode && n.parentNode.closest('a, code, pre, textarea, input, script, style') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT; }
 	function box(el){
 		if(el.getAttribute('data-xsm') === el.textContent.length + ''){ return; }
